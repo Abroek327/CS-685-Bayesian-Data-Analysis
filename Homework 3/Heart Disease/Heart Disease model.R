@@ -5,6 +5,8 @@ library(brms)
 
 df<-read.csv("C:/Users/Andrew/OneDrive/Documents/School/Chapman/CS 685/Homework 3/Heart Disease/wcgs.csv")
 
-model<-brm(chd~age+bmi+smoking, data=df)
+
+
+model<-brm(chd~age+bmi+smoking, data=df, family=bernoulli(link="logit"))
 
 summary(model)

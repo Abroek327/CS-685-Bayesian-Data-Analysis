@@ -28,7 +28,7 @@ stan_code<-"
 
 data {
   int<lower=1> N;  // total number of observations
-  vector[N] Y;  // response variable
+  array[N] int Y;  // response variable
   int<lower=1> K;  // number of population-level effects
   matrix[N, K] X;  // population-level design matrix
   int<lower=1> Kc;  // number of population-level effects after centering
@@ -45,19 +45,16 @@ transformed data {
 parameters {
   vector[Kc] b;  // regression coefficients
   real Intercept;  // temporary intercept for centered predictors
-  real<lower=0> sigma;  // dispersion parameter
 }
 transformed parameters {
   // prior contributions to the log posterior
   real lprior = 0;
   lprior += student_t_lpdf(Intercept | 3, 0, 2.5);
-  lprior += student_t_lpdf(sigma | 3, 0, 2.5)
-  - 1 * student_t_lccdf(0 | 3, 0, 2.5);
 }
 model {
   // likelihood including constants
   if (!prior_only) {
-    target += normal_id_glm_lpdf(Y | Xc, Intercept, b, sigma);
+    target += bernoulli_logit_glm_lpmf(Y | Xc, Intercept, b);
   }
   // priors including constants
   target += lprior;
