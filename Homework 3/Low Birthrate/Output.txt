@@ -30,3 +30,12 @@ ui         -549.68    139.89  -821.44  -274.38 1.00     5732     3169
 Further Distributional Parameters:
       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
 sigma   673.44     34.88   609.61   745.83 1.00     5589     2928
+
+
+Interpretation:
+
+While I am unsure of the exact units in the study, both models show that smoking, hypertension, and uterine irritability had negative impacts on 
+Birthrate, while the mothers own weight had a positive impact on the birth weight. I imagine another model could take a look at the casual impacts 
+these variables have with each other, since I imagine that smoking has a noticeable impact on all of the other variables, and there should be a direct
+correlation between weight and hypertension. That said, this model clearly shows that unhealthy habits/health complications have negative impacts on 
+the birth weight of newborns. 

@@ -1,6 +1,6 @@
-
+library(rstan)
 library(gtools)
-
+library(brms)
 #calculated posterior dirichlet distribution by hand
 preparams<-c(293,306,37)
 postparams<-c(287,331,18)
@@ -17,14 +17,17 @@ colnames(predf)<-c("Bush", "Duk", "Other")
 postdf<-as.data.frame(postsample)
 colnames(postdf)<-c("Bush", "Duk", "Other")
 
-#number of times bush had a higher likelihood in sampling before and after d ebate
-precount<-sum(predf$Bush > predf$Duk)
-print(precount)
+#print(brms::stancode(Other~Bush+Duk, data=predf))
 
-postcount<-sum(postdf$Bush>postdf$Duk)
-print(postcount)
+
+#number of times bush had a higher likelihood in sampling before and after d ebate
+#precount<-sum(predf$Bush > predf$Duk)
+#print(precount)
+
+#postcount<-sum(postdf$Bush>postdf$Duk)
+#print(postcount)
 
 #calculate posterior odds of Bush favorability(?)
-prob<-(precount+postcount)/1000
+#prob<-(precount+postcount)/1000
 
-print(prob)
+#print(prob)
